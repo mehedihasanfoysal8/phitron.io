@@ -1,0 +1,43 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+
+    while (t--)
+    {
+        int n;
+        cin >> n;
+
+        vector<int> a(n);
+
+        for (int i = 0; i < n; i++)
+        {
+            cin >> a[i];
+        }
+
+        sort(a.begin(), a.end());
+
+        multiset<int> ms;
+
+        for (int x : a)
+        {
+
+            auto it = ms.find(x - 1);
+
+            if (it != ms.end())
+                ms.erase(it);
+
+            ms.insert(x);
+        }
+
+        cout << ms.size() << "\n";
+    }
+
+    return 0;
+}
